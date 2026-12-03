@@ -6,6 +6,7 @@ alias r='source ~/.bashrc'
 # use nvim as vim when it is installed
 if command -v nvim >/dev/null 2>&1; then
   alias vim=nvim
+  alias vims='nvim --listen /tmp/nvim.sock'
 fi
 
 # keep a stable agent socket path so persistent tmux sessions keep working
@@ -17,3 +18,4 @@ if [ -n "$SSH_AUTH_SOCK" ] && [ "$SSH_AUTH_SOCK" != "$HOME/.ssh/agent_sock" ]; t
   ln -sfn "$SSH_AUTH_SOCK" "$HOME/.ssh/agent_sock"
   export SSH_AUTH_SOCK="$HOME/.ssh/agent_sock"
 fi
+
