@@ -2,8 +2,11 @@
 
 ## Requirements in this project
 
-Requirements are managed with **StrictDoc** (installed in `.venv/`, run via
-`.venv/bin/strictdoc`). Requirement documents live in `docs/` as Markdown files
+Requirements are managed with **StrictDoc** (a dev dependency in
+`pyproject.toml`, run via `make strictdoc`). On a fresh clone, run
+`make setup` first to create `.venv/` and install the dev dependencies —
+`.venv/` is gitignored and must never be committed. Requirement documents
+live in `docs/` as Markdown files
 using StrictDoc's Markdown syntax — **not** `.sdoc` files.
 
 Critical rule (easy to get silently wrong): in Markdown documents a
@@ -25,7 +28,7 @@ produce no requirements. Full syntax, conventions and commands: read
 After any change to requirement documents, run:
 
 ```bash
-.venv/bin/strictdoc format docs/
+make strictdoc
 ```
 
 and fix any reported parse errors.

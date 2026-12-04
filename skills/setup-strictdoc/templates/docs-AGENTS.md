@@ -91,17 +91,24 @@ on the child).
 
 ## Commands
 
+On a fresh clone, create the environment first (installs the dev
+dependencies from `pyproject.toml`, including strictdoc, into the
+gitignored `.venv/`):
+
+```bash
+make setup
+```
+
 Validate (must pass after every edit; it also reformats tables):
 
 ```bash
-.venv/bin/strictdoc format docs/
+make strictdoc
 ```
 
-Export HTML (traceability views included) or JSON:
+Export HTML (traceability views included) and JSON to `docs/output/`:
 
 ```bash
-.venv/bin/strictdoc export --formats html --config docs/strictdoc_config.py docs/ --output-dir docs/output
-.venv/bin/strictdoc export --formats json --config docs/strictdoc_config.py docs/ --output-dir docs/output
+make strictdoc-export
 ```
 
 ## Gotchas
